@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>單字練習網頁</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .content {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+        .word {
+            position: relative;
+            cursor: pointer;
+            border-bottom: 2px dashed #64748b;
+            padding-bottom: 2px;
+            transition: all 0.2s ease-in-out;
+            margin: 0 1px;
+        }
+        .word:hover {
+            color: #3b82f6;
+            background-color: #e0f2fe;
+            border-color: #3b82f6;
+            border-radius: 4px;
+        }
+        .tooltip {
+            visibility: hidden;
+            background-color: #4b5563;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px 10px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+        .word.active .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+        .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: #4b5563 transparent transparent transparent;
+        }
+        /* Mobile styles */
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+            .content {
+                padding: 1rem;
+            }
+            .tooltip {
+                bottom: 115%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4 md:p-8">
+        <div class="content shadow-lg rounded-2xl">
+            <h1 class="text-3xl md:text-4xl font-bold text-center mb-6">Let's Explore the Roads in Taiwan</h1>
+            
+            <p class="text-base md:text-lg text-gray-700">
+                <span class="word" data-word="In">In</span> <span class="word" data-word="Taiwan,">Taiwan,</span> <span class="word" data-word="there">there</span> <span class="word" data-word="are">are</span> <span class="word" data-word="many">many</span> <span class="word" data-word="kinds">kinds</span> <span class="word" data-word="of">of</span> <span class="word" data-word="roads.">roads.</span> <span class="word" data-word="Some">Some</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="are">are</span> <span class="word" data-word="wide,">wide,</span> <span class="word" data-word="and">and</span> <span class="word" data-word="some">some</span> <span class="word" data-word="are">are</span> <span class="word" data-word="narrow.">narrow.</span> <span class="word" data-word="Some">Some</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="are">are</span> <span class="word" data-word="long,">long,</span> <span class="word" data-word="and">and</span> <span class="word" data-word="some">some</span> <span class="word" data-word="are">are</span> <span class="word" data-word="short.">short.</span> <span class="word" data-word="Some">Some</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="are">are</span> <span class="word" data-word="only">only</span> <span class="word" data-word="for">for</span> <span class="word" data-word="cars">cars</span> <span class="word" data-word="and">and</span> <span class="word" data-word="buses.">buses.</span> <span class="word" data-word="Every">Every</span> <span class="word" data-word="road">road</span> <span class="word" data-word="is">is</span> <span class="word" data-word="different,">different,</span> <span class="word" data-word="and">and</span> <span class="word" data-word="every">every</span> <span class="word" data-word="road">road</span> <span class="word" data-word="takes">takes</span> <span class="word" data-word="you">you</span> <span class="word" data-word="somewhere">somewhere</span> <span class="word" data-word="new.">new.</span>
+            </p>
+
+            <p class="text-base md:text-lg text-gray-700">
+                <span class="word" data-word="In">In</span> <span class="word" data-word="big">big</span> <span class="word" data-word="cities">cities</span> <span class="word" data-word="like">like</span> <span class="word" data-word="Taipei,">Taipei,</span> <span class="word" data-word="Taichung,">Taichung,</span> <span class="word" data-word="or">or</span> <span class="word" data-word="Kaohsiung,">Kaohsiung,</span> <span class="word" data-word="many">many</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="are">are</span> <span class="word" data-word="wide">wide</span> <span class="word" data-word="and">and</span> <span class="word" data-word="busy.">busy.</span> <span class="word" data-word="There">There</span> <span class="word" data-word="are">are</span> <span class="word" data-word="many">many</span> <span class="word" data-word="cars,">cars,</span> <span class="word" data-word="buses,">buses,</span> <span class="word" data-word="and">and</span> <span class="word" data-word="scooters.">scooters.</span> <span class="word" data-word="Big">Big</span> <span class="word" data-word="cars">cars</span> <span class="word" data-word="use">use</span> <span class="word" data-word="the">the</span> <span class="word" data-word="left">left</span> <span class="word" data-word="lanes.">lanes.</span> <span class="word" data-word="Bikes">Bikes</span> <span class="word" data-word="and">and</span> <span class="word" data-word="scooters">scooters</span> <span class="word" data-word="use">use</span> <span class="word" data-word="the">the</span> <span class="word" data-word="rightmost">rightmost</span> <span class="word" data-word="lane.">lane.</span> <span class="word" data-word="Sometimes">Sometimes</span> <span class="word" data-word="there">there</span> <span class="word" data-word="are">are</span> <span class="word" data-word="bus">bus</span> <span class="word" data-word="stops">stops</span> <span class="word" data-word="in">in</span> <span class="word" data-word="the">the</span> <span class="word" data-word="middle">middle</span> <span class="word" data-word="of">of</span> <span class="word" data-word="the">the</span> <span class="word" data-word="road">road</span> <span class="word" data-word="with">with</span> <span class="word" data-word="a">a</span> <span class="word" data-word="special">special</span> <span class="word" data-word="bus">bus</span> <span class="word" data-word="lane.">lane.</span> <span class="word" data-word="On">On</span> <span class="word" data-word="these">these</span> <span class="word" data-word="wide">wide</span> <span class="word" data-word="roads,">roads,</span> <span class="word" data-word="vehicles">vehicles</span> <span class="word" data-word="move">move</span> <span class="word" data-word="more">more</span> <span class="word" data-word="quickly,">quickly,</span> <span class="word" data-word="so">so</span> <span class="word" data-word="if">if</span> <span class="word" data-word="you">you</span> <span class="word" data-word="are">are</span> <span class="word" data-word="on">on</span> <span class="word" data-word="foot,">foot,</span> <span class="word" data-word="stay">stay</span> <span class="word" data-word="on">on</span> <span class="word" data-word="the">the</span> <span class="word" data-word="sidewalk">sidewalk</span> <span class="word" data-word="to">to</span> <span class="word" data-word="be">be</span> <span class="word" data-word="safe!">safe!</span>
+            </p>
+
+            <p class="text-base md:text-lg text-gray-700">
+                <span class="word" data-word="In">In</span> <span class="word" data-word="smaller">smaller</span> <span class="word" data-word="towns">towns</span> <span class="word" data-word="like">like</span> <span class="word" data-word="Lukang,">Lukang,</span> <span class="word" data-word="Tianzhong,">Tianzhong,</span> <span class="word" data-word="or">or</span> <span class="word" data-word="Beidou,">Beidou,</span> <span class="word" data-word="the">the</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="are">are</span> <span class="word" data-word="small">small</span> <span class="word" data-word="and">and</span> <span class="word" data-word="crowded.">crowded.</span> <span class="word" data-word="Sometimes">Sometimes</span> <span class="word" data-word="there">there</span> <span class="word" data-word="isn't">isn't</span> <span class="word" data-word="even">even</span> <span class="word" data-word="a">a</span> <span class="word" data-word="sidewalk!">sidewalk!</span> <span class="word" data-word="People">People</span> <span class="word" data-word="walk">walk</span> <span class="word" data-word="on">on</span> <span class="word" data-word="the">the</span> <span class="word" data-word="street">street</span> <span class="word" data-word="or">or</span> <span class="word" data-word="sell">sell</span> <span class="word" data-word="snacks,">snacks,</span> <span class="word" data-word="clothes,">clothes,</span> <span class="word" data-word="or">or</span> <span class="word" data-word="toys">toys</span> <span class="word" data-word="on">on</span> <span class="word" data-word="the">the</span> <span class="word" data-word="side">side</span> <span class="word" data-word="of">of</span> <span class="word" data-word="the">the</span> <span class="word" data-word="road.">road.</span> <span class="word" data-word="Here,">Here,</span> <span class="word" data-word="drivers">drivers</span> <span class="word" data-word="need">need</span> <span class="word" data-word="to">to</span> <span class="word" data-word="slow">slow</span> <span class="word" data-word="down">down</span> <span class="word" data-word="and">and</span> <span class="word" data-word="watch">watch</span> <span class="word" data-word="out">out</span> <span class="word" data-word="for">for</span> <span class="word" data-word="people">people</span> <span class="word" data-word="and">and</span> <span class="word" data-word="animals.">animals.</span>
+            </p>
+
+            <p class="text-base md:text-lg text-gray-700">
+                <span class="word" data-word="In">In</span> <span class="word" data-word="Taiwan,">Taiwan,</span> <span class="word" data-word="there">there</span> <span class="word" data-word="is">is</span> <span class="word" data-word="a">a</span> <span class="word" data-word="special">special</span> <span class="word" data-word="road">road</span> <span class="word" data-word="called">called</span> <span class="word" data-word="'Taiwan">"Taiwan</span> <span class="word" data-word="Cycle">Cycle</span> <span class="word" data-word="Route">Route</span> <span class="word" data-word="No.">No.</span> <span class="word" data-word="1.'">1."</span> <span class="word" data-word="It">It</span> <span class="word" data-word="goes">goes</span> <span class="word" data-word="all">all</span> <span class="word" data-word="the">the</span> <span class="word" data-word="way">way</span> <span class="word" data-word="around">around</span> <span class="word" data-word="the">the</span> <span class="word" data-word="island">island</span> <span class="word" data-word="and">and</span> <span class="word" data-word="it">it</span> <span class="word" data-word="is">is</span> <span class="word" data-word="about">about</span> <span class="word" data-word="968">968</span> <span class="word" data-word="kilometers">kilometers</span> <span class="word" data-word="long.">long.</span> <span class="word" data-word="This">This</span> <span class="word" data-word="bike">bike</span> <span class="word" data-word="route">route</span> <span class="word" data-word="goes">goes</span> <span class="word" data-word="through">through</span> <span class="word" data-word="many">many</span> <span class="word" data-word="cities">cities</span> <span class="word" data-word="like">like</span> <span class="word" data-word="Taipei,">Taipei,</span> <span class="word" data-word="Tainan,">Tainan,</span> <span class="word" data-word="and">and</span> <span class="word" data-word="Hualien.">Hualien.</span> <span class="word" data-word="It">It</span> <span class="word" data-word="has">has</span> <span class="word" data-word="beautiful">beautiful</span> <span class="word" data-word="views">views</span> <span class="word" data-word="of">of</span> <span class="word" data-word="Taiwan's">Taiwan's</span> <span class="word" data-word="rivers,">rivers,</span> <span class="word" data-word="lakes,">lakes,</span> <span class="word" data-word="mountains,">mountains,</span> <span class="word" data-word="and">and</span> <span class="word" data-word="the">the</span> <span class="word" data-word="ocean.">ocean.</span> <span class="word" data-word="Every">Every</span> <span class="word" data-word="year,">year,</span> <span class="word" data-word="thousands">thousands</span> <span class="word" data-word="of">of</span> <span class="word" data-word="bikers">bikers</span> <span class="word" data-word="try">try</span> <span class="word" data-word="to">to</span> <span class="word" data-word="finish">finish</span> <span class="word" data-word="the">the</span> <span class="word" data-word="whole">whole</span> <span class="word" data-word="journey">journey</span> <span class="word" data-word="around">around</span> <span class="word" data-word="Taiwan!">Taiwan!</span>
+            </p>
+
+            <p class="text-base md:text-lg text-gray-700">
+                <span class="word" data-word="Taiwan">Taiwan</span> <span class="word" data-word="has">has</span> <span class="word" data-word="so">so</span> <span class="word" data-word="many">many</span> <span class="word" data-word="different">different</span> <span class="word" data-word="types">types</span> <span class="word" data-word="of">of</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="because">because</span> <span class="word" data-word="there">there</span> <span class="word" data-word="are">are</span> <span class="word" data-word="many">many</span> <span class="word" data-word="different">different</span> <span class="word" data-word="places.">places.</span> <span class="word" data-word="Wide">Wide</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="help">help</span> <span class="word" data-word="people">people</span> <span class="word" data-word="travel">travel</span> <span class="word" data-word="quickly">quickly</span> <span class="word" data-word="in">in</span> <span class="word" data-word="cities.">cities.</span> <span class="word" data-word="Narrow">Narrow</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="are">are</span> <span class="word" data-word="good">good</span> <span class="word" data-word="for">for</span> <span class="word" data-word="small">small</span> <span class="word" data-word="areas">areas</span> <span class="word" data-word="or">or</span> <span class="word" data-word="on">on</span> <span class="word" data-word="mountains">mountains</span> <span class="word" data-word="where">where</span> <span class="word" data-word="big">big</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="are">are</span> <span class="word" data-word="hard">hard</span> <span class="word" data-word="to">to</span> <span class="word" data-word="build.">build.</span>
+            </p>
+
+            <p class="text-base md:text-lg text-gray-700">
+                <span class="word" data-word="No">No</span> <span class="word" data-word="matter">matter</span> <span class="word" data-word="where">where</span> <span class="word" data-word="you">you</span> <span class="word" data-word="go">go</span> <span class="word" data-word="in">in</span> <span class="word" data-word="Taiwan,">Taiwan,</span> <span class="word" data-word="it">it</span> <span class="word" data-word="is">is</span> <span class="word" data-word="important">important</span> <span class="word" data-word="to">to</span> <span class="word" data-word="be">be</span> <span class="word" data-word="safe.">safe.</span> <span class="word" data-word="If">If</span> <span class="word" data-word="you">you</span> <span class="word" data-word="are">are</span> <span class="word" data-word="on">on</span> <span class="word" data-word="foot,">foot,</span> <span class="word" data-word="always">always</span> <span class="word" data-word="look">look</span> <span class="word" data-word="both">both</span> <span class="word" data-word="ways">ways</span> <span class="word" data-word="before">before</span> <span class="word" data-word="crossing">crossing</span> <span class="word" data-word="the">the</span> <span class="word" data-word="street.">street.</span> <span class="word" data-word="If">If</span> <span class="word" data-word="you">you</span> <span class="word" data-word="are">are</span> <span class="word" data-word="on">on</span> <span class="word" data-word="a">a</span> <span class="word" data-word="bike">bike</span> <span class="word" data-word="or">or</span> <span class="word" data-word="scooter,">scooter,</span> <span class="word" data-word="always">always</span> <span class="word" data-word="wear">wear</span> <span class="word" data-word="a">a</span> <span class="word" data-word="helmet">helmet</span> <span class="word" data-word="and">and</span> <span class="word" data-word="follow">follow</span> <span class="word" data-word="the">the</span> <span class="word" data-word="traffic">traffic</span> <span class="word" data-word="signs.">signs.</span>
+            </p>
+
+            <p class="text-base md:text-lg text-gray-700">
+                <span class="word" data-word="Taiwan's">Taiwan's</span> <span class="word" data-word="roads">roads</span> <span class="word" data-word="take">take</span> <span class="word" data-word="us">us</span> <span class="word" data-word="to">to</span> <span class="word" data-word="school,">school,</span> <span class="word" data-word="to">to</span> <span class="word" data-word="work,">work,</span> <span class="word" data-word="to">to</span> <span class="word" data-word="visit">visit</span> <span class="word" data-word="family,">family,</span> <span class="word" data-word="or">or</span> <span class="word" data-word="to">to</span> <span class="word" data-word="go">go</span> <span class="word" data-word="on">on</span> <span class="word" data-word="an">an</span> <span class="word" data-word="adventure.">adventure.</span> <span class="word" data-word="They">They</span> <span class="word" data-word="help">help</span> <span class="word" data-word="us">us</span> <span class="word" data-word="get">get</span> <span class="word" data-word="from">from</span> <span class="word" data-word="place">place</span> <span class="word" data-word="to">to</span> <span class="word" data-word="place">place</span> <span class="word" data-word="and">and</span> <span class="word" data-word="connect">connect</span> <span class="word" data-word="us">us</span> <span class="word" data-word="with">with</span> <span class="word" data-word="the">the</span> <span class="word" data-word="people">people</span> <span class="word" data-word="and">and</span> <span class="word" data-word="places">places</span> <span class="word" data-word="we">we</span> <span class="word" data-word="love!">love!</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const words = {
+            "In": "在",
+            "Taiwan's": "台灣的",
+            "roads": "道路",
+            "take": "帶領",
+            "us": "我們",
+            "to": "到",
+            "school,": "學校，",
+            "work,": "工作，",
+            "visit": "拜訪",
+            "family,": "家人，",
+            "or": "或者",
+            "go": "去",
+            "on": "從事",
+            "an": "一個",
+            "adventure.": "冒險。",
+            "They": "它們",
+            "help": "幫助",
+            "get": "到達",
+            "from": "從",
+            "place": "地方",
+            "place,": "地方，",
+            "and": "並",
+            "connect": "連結",
+            "with": "與",
+            "the": "這",
+            "people": "人們",
+            "places": "地方",
+            "we": "我們",
+            "love!": "愛！",
+            "In": "在",
+            "Taiwan,": "台灣，",
+            "there": "有",
+            "are": "是",
+            "many": "許多",
+            "kinds": "種類",
+            "of": "的",
+            "roads.": "道路。",
+            "Some": "一些",
+            "roads": "道路",
+            "are": "是",
+            "wide,": "寬的，",
+            "and": "而",
+            "some": "一些",
+            "are": "是",
+            "narrow.": "窄的。",
+            "Some": "一些",
+            "roads": "道路",
+            "are": "是",
+            "long,": "長的，",
+            "and": "而",
+            "some": "一些",
+            "are": "是",
+            "short.": "短的。",
+            "Some": "一些",
+            "roads": "道路",
+            "are": "是",
+            "only": "只",
+            "for": "為了",
+            "cars": "汽車",
+            "and": "和",
+            "buses.": "公車。",
+            "Every": "每一",
+            "road": "條道路",
+            "is": "是",
+            "different,": "不同的，",
+            "and": "而",
+            "every": "每一",
+            "road": "條道路",
+            "takes": "帶領",
+            "you": "你",
+            "somewhere": "某個地方",
+            "new.": "新的。",
+            "In": "在",
+            "big": "大",
+            "cities": "城市",
+            "like": "像",
+            "Taipei,": "台北，",
+            "Taichung,": "台中，",
+            "or": "或",
+            "Kaohsiung,": "高雄，",
+            "many": "許多",
+            "roads": "道路",
+            "are": "是",
+            "wide": "寬的",
+            "and": "和",
+            "busy.": "繁忙的。",
+            "There": "有",
+            "are": "是",
+            "many": "許多",
+            "cars,": "汽車，",
+            "buses,": "公車，",
+            "and": "和",
+            "scooters.": "機車。",
+            "Big": "大",
+            "cars": "汽車",
+            "use": "使用",
+            "the": "這",
+            "left": "左邊",
+            "lanes.": "車道。",
+            "Bikes": "自行車",
+            "and": "和",
+            "scooters": "機車",
+            "use": "使用",
+            "the": "這",
+            "rightmost": "最右邊的",
+            "lane.": "車道。",
+            "Sometimes": "有時",
+            "there": "有",
+            "are": "是",
+            "bus": "公車",
+            "stops": "停靠站",
+            "in": "在",
+            "the": "這",
+            "middle": "中間",
+            "of": "的",
+            "the": "這",
+            "road": "道路",
+            "with": "帶有",
+            "a": "一個",
+            "special": "特殊的",
+            "bus": "公車",
+            "lane.": "車道。",
+            "On": "在",
+            "these": "這些",
+            "wide": "寬的",
+            "roads,": "道路，",
+            "vehicles": "車輛",
+            "move": "移動",
+            "more": "更",
+            "quickly,": "快速地，",
+            "so": "所以",
+            "if": "如果",
+            "you": "你",
+            "are": "是",
+            "on": "在",
+            "foot,": "腳，",
+            "stay": "待在",
+            "on": "在",
+            "the": "這",
+            "sidewalk": "人行道",
+            "to": "為了",
+            "be": "要",
+            "safe!": "安全！",
+            "In": "在",
+            "smaller": "更小",
+            "towns": "城鎮",
+            "like": "像",
+            "Lukang,": "鹿港，",
+            "Tianzhong,": "田中，",
+            "or": "或",
+            "Beidou,": "北斗，",
+            "the": "這",
+            "roads": "道路",
+            "are": "是",
+            "small": "小的",
+            "and": "和",
+            "crowded.": "擁擠的。",
+            "Sometimes": "有時",
+            "there": "有",
+            "isn't": "沒有",
+            "even": "甚至",
+            "a": "一個",
+            "sidewalk!": "人行道！",
+            "People": "人們",
+            "walk": "走",
+            "on": "在",
+            "the": "這",
+            "street": "街道",
+            "or": "或",
+            "sell": "賣",
+            "snacks,": "零食，",
+            "clothes,": "衣服，",
+            "or": "或",
+            "toys": "玩具",
+            "on": "在",
+            "the": "這",
+            "side": "一側",
+            "of": "的",
+            "the": "這",
+            "road.": "道路。",
+            "Here,": "在這裡，",
+            "drivers": "駕駛",
+            "need": "需要",
+            "to": "要",
+            "slow": "慢下來",
+            "down": "下來",
+            "and": "和",
+            "watch": "留意",
+            "out": "外",
+            "for": "為了",
+            "people": "人們",
+            "and": "和",
+            "animals.": "動物。",
+            "In": "在",
+            "Taiwan,": "台灣，",
+            "there": "有",
+            "is": "是",
+            "a": "一個",
+            "special": "特殊",
+            "road": "道路",
+            "called": "叫做",
+            "'Taiwan": "「台灣",
+            "Cycle": "自行車",
+            "Route": "路線",
+            "No.": "號。",
+            "1.'": "1號。」",
+            "It": "它",
+            "goes": "去",
+            "all": "所有",
+            "the": "這",
+            "way": "方式",
+            "around": "圍繞",
+            "the": "這",
+            "island": "島",
+            "and": "和",
+            "it": "它",
+            "is": "是",
+            "about": "大約",
+            "968": "968",
+            "kilometers": "公里",
+            "long.": "長。",
+            "This": "這",
+            "bike": "自行車",
+            "route": "路線",
+            "goes": "去",
+            "through": "穿過",
+            "many": "許多",
+            "cities": "城市",
+            "like": "像",
+            "Taipei,": "台北，",
+            "Tainan,": "台南，",
+            "and": "和",
+            "Hualien.": "花蓮。",
+            "It": "它",
+            "has": "有",
+            "beautiful": "美麗",
+            "views": "景色",
+            "of": "的",
+            "Taiwan's": "台灣的",
+            "rivers,": "河流，",
+            "lakes,": "湖泊，",
+            "mountains,": "山脈，",
+            "and": "和",
+            "the": "這",
+            "ocean.": "海洋。",
+            "Every": "每一",
+            "year,": "年，",
+            "thousands": "數千",
+            "of": "的",
+            "bikers": "自行車騎士",
+            "try": "試著",
+            "to": "去",
+            "finish": "完成",
+            "the": "這",
+            "whole": "整個",
+            "journey": "旅程",
+            "around": "環繞",
+            "Taiwan!": "台灣！",
+            "Taiwan": "台灣",
+            "has": "有",
+            "so": "如此",
+            "many": "許多",
+            "different": "不同",
+            "types": "種類",
+            "of": "的",
+            "roads": "道路",
+            "because": "因為",
+            "there": "有",
+            "are": "是",
+            "many": "許多",
+            "different": "不同",
+            "places.": "地方。",
+            "Wide": "寬的",
+            "roads": "道路",
+            "help": "幫助",
+            "people": "人們",
+            "travel": "旅行",
+            "quickly": "快速地",
+            "in": "在",
+            "cities.": "城市。",
+            "Narrow": "狹窄的",
+            "roads": "道路",
+            "are": "是",
+            "good": "好的",
+            "for": "為了",
+            "small": "小的",
+            "areas": "區域",
+            "or": "或",
+            "on": "在",
+            "mountains": "山區",
+            "where": "哪裡",
+            "big": "大",
+            "roads": "道路",
+            "are": "是",
+            "hard": "困難",
+            "to": "去",
+            "build.": "建造。",
+            "No": "不",
+            "matter": "重要",
+            "where": "哪裡",
+            "you": "你",
+            "go": "去",
+            "in": "在",
+            "Taiwan,": "台灣，",
+            "it": "這",
+            "is": "是",
+            "important": "重要的",
+            "to": "要",
+            "be": "是",
+            "safe.": "安全。",
+            "If": "如果",
+            "you": "你",
+            "are": "是",
+            "on": "在",
+            "foot,": "步行，",
+            "always": "總是",
+            "look": "看",
+            "both": "兩邊",
+            "ways": "方式",
+            "before": "在...之前",
+            "crossing": "穿越",
+            "the": "這",
+            "street.": "街道。",
+            "If": "如果",
+            "you": "你",
+            "are": "是",
+            "on": "在",
+            "a": "一輛",
+            "bike": "自行車",
+            "or": "或",
+            "scooter,": "機車，",
+            "always": "總是",
+            "wear": "穿戴",
+            "a": "一個",
+            "helmet": "安全帽",
+            "and": "並",
+            "follow": "遵守",
+            "the": "這",
+            "traffic": "交通",
+            "signs.": "標誌。",
+            "Taiwan's": "台灣的",
+            "roads": "道路",
+            "take": "帶領",
+            "us": "我們",
+            "to": "到",
+            "school,": "學校，",
+            "to": "到",
+            "work,": "工作，",
+            "to": "到",
+            "visit": "拜訪",
+            "family,": "家人，",
+            "or": "或",
+            "to": "去",
+            "go": "進行",
+            "on": "一個",
+            "an": "一個",
+            "adventure.": "冒險。",
+            "They": "它們",
+            "help": "幫助",
+            "us": "我們",
+            "get": "得到",
+            "from": "從",
+            "place": "地方",
+            "to": "到",
+            "place": "地方",
+            "and": "並且",
+            "connect": "連結",
+            "us": "我們",
+            "with": "與",
+            "the": "這",
+            "people": "人們",
+            "and": "和",
+            "places": "地方",
+            "we": "我們",
+            "love!": "愛！"
+        };
+        
+        function setupAudio() {
+            if ('speechSynthesis' in window) {
+                const wordsElements = document.querySelectorAll('.word');
+                let timeoutId = null;
+
+                wordsElements.forEach(element => {
+                    const text = element.getAttribute('data-word');
+
+                    element.addEventListener('click', () => {
+                        if (timeoutId) {
+                            clearTimeout(timeoutId);
+                            timeoutId = null;
+                        }
+
+                        timeoutId = setTimeout(() => {
+                            const utterance = new SpeechSynthesisUtterance(text);
+                            utterance.lang = 'en-US';
+                            utterance.rate = 0.8; // 調整語速為 0.8 倍
+                            speechSynthesis.speak(utterance);
+                        }, 250);
+                    });
+
+                    element.addEventListener('dblclick', () => {
+                        if (timeoutId) {
+                            clearTimeout(timeoutId);
+                            timeoutId = null;
+                        }
+                        const translation = words[text];
+                        if (translation) {
+                            document.querySelectorAll('.word.active').forEach(el => el.classList.remove('active'));
+                            
+                            let tooltip = element.querySelector('.tooltip');
+                            if (!tooltip) {
+                                tooltip = document.createElement('div');
+                                tooltip.className = 'tooltip';
+                                element.appendChild(tooltip);
+                            }
+                            tooltip.innerText = translation;
+                            element.classList.add('active');
+                        }
+                    });
+
+                    document.addEventListener('click', (event) => {
+                        if (!element.contains(event.target)) {
+                            element.classList.remove('active');
+                        }
+                    });
+                });
+            } else {
+                console.log('您的瀏覽器不支援 Web Speech API。');
+            }
+        }
+
+        window.onload = setupAudio;
+    </script>
+</body>
+</html>
